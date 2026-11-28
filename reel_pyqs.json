@@ -1139,7 +1139,7 @@
   },
   {
     "id": "viral_polity_16",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Zero Hour Origin Trap!",
@@ -1166,7 +1166,9 @@
     ],
     "correct_answer": "(d) Indian Innovation (Not Borrowed)",
     "verified_source": "SSC CGL Official PYQ • Indian Polity",
-    "explanation": "Zero Hour (immediately after Question Hour at 12 noon) is an Indian parliamentary innovation in existence since 1962."
+    "explanation": "Zero Hour (immediately after Question Hour at 12 noon) is an Indian parliamentary innovation in existence since 1962.",
+    "ig_media_id": "18249597655314455",
+    "yt_video_id": "NIOWBobBH6U"
   },
   {
     "id": "viral_polity_17",
