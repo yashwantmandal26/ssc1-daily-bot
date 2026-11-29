@@ -452,7 +452,7 @@
   },
   {
     "id": "viral_polity_06",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Most Confused Constitutional Body!",
@@ -479,7 +479,9 @@
     ],
     "correct_answer": "(c) NITI Aayog",
     "verified_source": "SSC CGL Official PYQ • Indian Polity (NCERT)",
-    "explanation": "NITI Aayog is a non-constitutional, non-statutory executive body formed on 1 Jan 2015. Finance Commission (Art. 280), EC (Art. 324), and UPSC (Art. 315) are constitutional."
+    "explanation": "NITI Aayog is a non-constitutional, non-statutory executive body formed on 1 Jan 2015. Finance Commission (Art. 280), EC (Art. 324), and UPSC (Art. 315) are constitutional.",
+    "ig_media_id": "18656780332046647",
+    "yt_video_id": "hurqNf7jNdw"
   },
   {
     "id": "viral_science_04",
