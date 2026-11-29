@@ -639,7 +639,7 @@
   },
   {
     "id": "viral_science_05",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • CHEMISTRY",
     "curiosity_tag": "Everyday Kitchen Chemistry Trap!",
@@ -666,7 +666,9 @@
     ],
     "correct_answer": "(b) Sodium Bicarbonate",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 10 Science",
-    "explanation": "Baking Soda = Sodium Bicarbonate / Sodium Hydrogen Carbonate (NaHCO₃). Washing Soda = Sodium Carbonate (Na₂CO₃·10H₂O)."
+    "explanation": "Baking Soda = Sodium Bicarbonate / Sodium Hydrogen Carbonate (NaHCO₃). Washing Soda = Sodium Carbonate (Na₂CO₃·10H₂O).",
+    "ig_media_id": "18117341429523396",
+    "yt_video_id": "feTmvG85DNE"
   },
   {
     "id": "viral_polity_08",
