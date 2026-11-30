@@ -1238,7 +1238,7 @@
   },
   {
     "id": "viral_polity_19",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Finance Commission Article Trap!",
@@ -1265,7 +1265,9 @@
     ],
     "correct_answer": "(b) Article 280",
     "verified_source": "SSC CGL Official PYQ • Constitution of India",
-    "explanation": "Article 280 provides for a Finance Commission as a quasi-judicial body to recommend tax distribution between Centre and States."
+    "explanation": "Article 280 provides for a Finance Commission as a quasi-judicial body to recommend tax distribution between Centre and States.",
+    "ig_media_id": "18135699535748709",
+    "yt_video_id": "rUFwHflVY4A"
   },
   {
     "id": "viral_polity_20",
