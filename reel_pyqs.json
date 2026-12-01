@@ -517,7 +517,7 @@
   },
   {
     "id": "viral_polity_07",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Article 108 Joint Sitting Trap!",
@@ -544,7 +544,9 @@
     ],
     "correct_answer": "(c) Speaker of Lok Sabha",
     "verified_source": "SSC CGL Official PYQ • Article 108 & 118(4)",
-    "explanation": "The President SUMMONS a joint sitting (Art. 108), but the Speaker of Lok Sabha PRESIDES over it (Art. 118(4))."
+    "explanation": "The President SUMMONS a joint sitting (Art. 108), but the Speaker of Lok Sabha PRESIDES over it (Art. 118(4)).",
+    "ig_media_id": "17977470318172935",
+    "yt_video_id": "gtuHL0cUxvg"
   },
   {
     "id": "viral_history_03",
