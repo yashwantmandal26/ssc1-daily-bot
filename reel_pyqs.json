@@ -674,7 +674,7 @@
   },
   {
     "id": "viral_polity_08",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Minimum Age Trap - 25 vs 30 vs 35!",
@@ -701,7 +701,9 @@
     ],
     "correct_answer": "(c) 30 years",
     "verified_source": "SSC CGL Official PYQ • Article 84, Constitution of India",
-    "explanation": "Panchayat = 21 yrs | Lok Sabha / Vidhan Sabha = 25 yrs | Rajya Sabha / Vidhan Parishad = 30 yrs | President / Governor = 35 yrs."
+    "explanation": "Panchayat = 21 yrs | Lok Sabha / Vidhan Sabha = 25 yrs | Rajya Sabha / Vidhan Parishad = 30 yrs | President / Governor = 35 yrs.",
+    "ig_media_id": "18044971595640807",
+    "yt_video_id": "YAJ4tSPZLWI"
   },
   {
     "id": "viral_computer_02",
