@@ -1461,7 +1461,7 @@
   },
   {
     "id": "viral_history_06",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Buddhist Council Location Trap!",
@@ -1488,7 +1488,9 @@
     ],
     "correct_answer": "(c) Rajagriha",
     "verified_source": "SSC CGL Official PYQ • NCERT Ancient History",
-    "explanation": "1st = Rajagriha (Ajatashatru) | 2nd = Vaishali (Kalasoka) | 3rd = Pataliputra (Ashoka) | 4th = Kashmir (Kanishka)."
+    "explanation": "1st = Rajagriha (Ajatashatru) | 2nd = Vaishali (Kalasoka) | 3rd = Pataliputra (Ashoka) | 4th = Kashmir (Kanishka).",
+    "ig_media_id": "17890062279500653",
+    "yt_video_id": "VZ2-kNOzfJg"
   },
   {
     "id": "viral_history_07",
