@@ -550,7 +550,7 @@
   },
   {
     "id": "viral_history_03",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Battle of Plassey vs Buxar Trap!",
@@ -577,7 +577,9 @@
     ],
     "correct_answer": "(c) 1764",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 8 History",
-    "explanation": "Battle of Buxar was fought in 1764 (Hector Munro vs Mir Qasim, Shuja-ud-Daula & Shah Alam II). 1757 was Plassey; 1761 was 3rd Battle of Panipat."
+    "explanation": "Battle of Buxar was fought in 1764 (Hector Munro vs Mir Qasim, Shuja-ud-Daula & Shah Alam II). 1757 was Plassey; 1761 was 3rd Battle of Panipat.",
+    "ig_media_id": "18402827698165247",
+    "yt_video_id": "Q7mwVT3xYww"
   },
   {
     "id": "viral_economy_02",
