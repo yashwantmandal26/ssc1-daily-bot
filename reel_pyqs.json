@@ -771,7 +771,7 @@
   },
   {
     "id": "viral_science_06",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • BIOLOGY",
     "curiosity_tag": "Human Body Longest vs Largest Trap!",
@@ -798,7 +798,9 @@
     ],
     "correct_answer": "(c) Liver",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 11 Biology",
-    "explanation": "Liver is the largest gland in the human body (~1.2–1.5 kg). Thyroid is the largest ENDOCRINE gland; Pituitary is the Master Gland."
+    "explanation": "Liver is the largest gland in the human body (~1.2–1.5 kg). Thyroid is the largest ENDOCRINE gland; Pituitary is the Master Gland.",
+    "ig_media_id": "18176059765462972",
+    "yt_video_id": "anDDxS2-4nQ"
   },
   {
     "id": "viral_polity_09",
