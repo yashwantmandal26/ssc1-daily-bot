@@ -901,7 +901,7 @@
   },
   {
     "id": "viral_science_07",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • PHYSICS",
     "curiosity_tag": "SI Unit Classic Trap!",
@@ -928,7 +928,9 @@
     ],
     "correct_answer": "(c) Ohm",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 10 Science",
-    "explanation": "Resistance = Ohm (Ω) | Current = Ampere (A) | Potential Difference = Volt (V) | Power = Watt (W)."
+    "explanation": "Resistance = Ohm (Ω) | Current = Ampere (A) | Potential Difference = Volt (V) | Power = Watt (W).",
+    "ig_media_id": "18117285089581683",
+    "yt_video_id": "rlvxGI5GVCE"
   },
   {
     "id": "viral_computer_03",
