@@ -1653,7 +1653,7 @@
   },
   {
     "id": "viral_history_12",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Ashoka's Kalinga War Year Trap!",
@@ -1680,7 +1680,9 @@
     ],
     "correct_answer": "(b) 261 BCE",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 6 History",
-    "explanation": "Ashoka fought the Kalinga War in 261 BCE (8th year of his reign), described in his 13th Major Rock Edict."
+    "explanation": "Ashoka fought the Kalinga War in 261 BCE (8th year of his reign), described in his 13th Major Rock Edict.",
+    "ig_media_id": "18104858141434860",
+    "yt_video_id": "uGnUShEdS4Y"
   },
   {
     "id": "viral_history_13",
