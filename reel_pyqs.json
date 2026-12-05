@@ -583,7 +583,7 @@
   },
   {
     "id": "viral_economy_02",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • ECONOMY",
     "curiosity_tag": "RBI Monetary Policy Classic!",
@@ -610,7 +610,9 @@
     ],
     "correct_answer": "(b) Repo Rate",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 12 Macroeconomics",
-    "explanation": "Repo Rate = RBI lends to banks. Reverse Repo Rate = RBI borrows/absorbs liquidity from banks."
+    "explanation": "Repo Rate = RBI lends to banks. Reverse Repo Rate = RBI borrows/absorbs liquidity from banks.",
+    "ig_media_id": "18188882224421516",
+    "yt_video_id": "8kPrq_p23Zk"
   },
   {
     "id": "viral_geo_03",
