@@ -1845,7 +1845,7 @@
   },
   {
     "id": "viral_geo_05",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "85% Confuse K2 & Kanchenjunga!",
@@ -1872,7 +1872,9 @@
     ],
     "correct_answer": "(c) Nanda Devi",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 9 Geography",
-    "explanation": "Kanchenjunga lies on the India-Nepal border and K2 is in PoK. Nanda Devi (7,816 m, Uttarakhand) is the highest peak wholly inside India."
+    "explanation": "Kanchenjunga lies on the India-Nepal border and K2 is in PoK. Nanda Devi (7,816 m, Uttarakhand) is the highest peak wholly inside India.",
+    "ig_media_id": "17990019579108579",
+    "yt_video_id": "tpBIOGnJB2Y"
   },
   {
     "id": "viral_geo_06",
