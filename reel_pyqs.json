@@ -616,7 +616,7 @@
   },
   {
     "id": "viral_geo_03",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "80% Pick Rajasthan or UP!",
@@ -643,7 +643,9 @@
     ],
     "correct_answer": "(c) West Bengal",
     "verified_source": "SSC CGL Official PYQ • Ministry of Home Affairs / NCERT",
-    "explanation": "West Bengal shares ~2,216 km with Bangladesh-the longest among all 5 Indian states bordering Bangladesh (WB, TR, ML, MZ, AS)."
+    "explanation": "West Bengal shares ~2,216 km with Bangladesh-the longest among all 5 Indian states bordering Bangladesh (WB, TR, ML, MZ, AS).",
+    "ig_media_id": "18213382378371533",
+    "yt_video_id": "3riFR28YrT4"
   },
   {
     "id": "viral_science_05",
