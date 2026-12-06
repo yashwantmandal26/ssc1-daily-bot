@@ -936,7 +936,7 @@
   },
   {
     "id": "viral_computer_03",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL TIER-2 • COMPUTER",
     "curiosity_tag": "1000 vs 1024 Binary Trap!",
@@ -963,7 +963,9 @@
     ],
     "correct_answer": "(b) 1024 MB",
     "verified_source": "SSC CGL Tier-2 Official PYQ • Computer Fundamentals",
-    "explanation": "In binary computing, 1 KB = 1024 Bytes, 1 MB = 1024 KB, and 1 GB = 1024 MB (2¹⁰)."
+    "explanation": "In binary computing, 1 KB = 1024 Bytes, 1 MB = 1024 KB, and 1 GB = 1024 MB (2¹⁰).",
+    "ig_media_id": "18041998691657928",
+    "yt_video_id": "b0SNgZWN-N0"
   },
   {
     "id": "viral_polity_10",
