@@ -2161,7 +2161,7 @@
   },
   {
     "id": "viral_geo_15",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "Ten Degree Channel Trap!",
@@ -2188,7 +2188,9 @@
     ],
     "correct_answer": "(b) Andaman and Nicobar Islands",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 11 Geography",
-    "explanation": "10° Channel separates Little Andaman from Car Nicobar. 8° Channel separates Minicoy from Maldives; 9° separates Minicoy from Lakshadweep."
+    "explanation": "10° Channel separates Little Andaman from Car Nicobar. 8° Channel separates Minicoy from Maldives; 9° separates Minicoy from Lakshadweep.",
+    "ig_media_id": "18355503436269765",
+    "yt_video_id": "UbcvvyJ2uBQ"
   },
   {
     "id": "viral_geo_16",
