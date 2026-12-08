@@ -715,7 +715,7 @@
   },
   {
     "id": "viral_computer_02",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL TIER-2 • COMPUTER",
     "curiosity_tag": "Tier-2 Qualifying Trap!",
@@ -742,7 +742,9 @@
     ],
     "correct_answer": "(c) SMTP",
     "verified_source": "SSC CGL Tier-2 Official PYQ • NCERT Computer Networks",
-    "explanation": "SMTP (Simple Mail Transfer Protocol) is used to SEND emails; POP3 and IMAP are used to RECEIVE/retrieve emails."
+    "explanation": "SMTP (Simple Mail Transfer Protocol) is used to SEND emails; POP3 and IMAP are used to RECEIVE/retrieve emails.",
+    "ig_media_id": "18108810785344574",
+    "yt_video_id": "U5x8905QUso"
   },
   {
     "id": "viral_static_01",
