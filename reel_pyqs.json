@@ -1132,7 +1132,7 @@
   },
   {
     "id": "viral_polity_15",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Supreme Court Judge Age Trap!",
@@ -1159,7 +1159,9 @@
     ],
     "correct_answer": "(c) 65 years",
     "verified_source": "SSC CGL Official PYQ • Article 124(2)",
-    "explanation": "Supreme Court Judges retire at 65 years, while High Court Judges retire at 62 years."
+    "explanation": "Supreme Court Judges retire at 65 years, while High Court Judges retire at 62 years.",
+    "ig_media_id": "17981025198158882",
+    "yt_video_id": "Mj6J53DN13Q"
   },
   {
     "id": "viral_polity_16",
