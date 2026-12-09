@@ -2601,7 +2601,7 @@
   },
   {
     "id": "viral_science_20",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • PHYSICS",
     "curiosity_tag": "Fuse Wire Property Trap!",
@@ -2628,7 +2628,9 @@
     ],
     "correct_answer": "(c) High resistance and Low melting point",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 10 Science",
-    "explanation": "A fuse wire (tin-lead alloy) has high resistance and low melting point so it melts quickly during overload/short-circuit."
+    "explanation": "A fuse wire (tin-lead alloy) has high resistance and low melting point so it melts quickly during overload/short-circuit.",
+    "ig_media_id": "17913102417669550",
+    "yt_video_id": "Y4tb0zcFdSk"
   },
   {
     "id": "viral_science_21",
