@@ -2700,7 +2700,7 @@
   },
   {
     "id": "viral_economy_03",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • ECONOMY",
     "curiosity_tag": "Five-Year Plan Model Trap!",
@@ -2727,7 +2727,9 @@
     ],
     "correct_answer": "(b) P.C. Mahalanobis Model",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 11 Economics",
-    "explanation": "1st Five-Year Plan = Harrod-Domar (Agriculture). 2nd Five-Year Plan = P.C. Mahalanobis Model (Rapid Industrialization)."
+    "explanation": "1st Five-Year Plan = Harrod-Domar (Agriculture). 2nd Five-Year Plan = P.C. Mahalanobis Model (Rapid Industrialization).",
+    "ig_media_id": "17932801284433202",
+    "yt_video_id": "zlOtLZbHhSM"
   },
   {
     "id": "viral_economy_04",
