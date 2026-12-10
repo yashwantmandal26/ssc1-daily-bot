@@ -748,7 +748,7 @@
   },
   {
     "id": "viral_static_01",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • STATIC GK",
     "curiosity_tag": "Classical Dance Favorite PYQ!",
@@ -775,7 +775,9 @@
     ],
     "correct_answer": "(b) Assam",
     "verified_source": "SSC CGL Official PYQ • Sangeet Natak Akademi",
-    "explanation": "Sattriya was introduced in the 15th century by Mahapurusha Srimanta Sankardev in Assam and recognized as a classical dance in 2000."
+    "explanation": "Sattriya was introduced in the 15th century by Mahapurusha Srimanta Sankardev in Assam and recognized as a classical dance in 2000.",
+    "ig_media_id": "17961961935311699",
+    "yt_video_id": "gRihR_M84zQ"
   },
   {
     "id": "viral_science_06",
