@@ -1200,7 +1200,7 @@
   },
   {
     "id": "viral_polity_17",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "85% Pick President!",
@@ -1227,7 +1227,9 @@
     ],
     "correct_answer": "(b) Vice-President of India",
     "verified_source": "SSC CGL Official PYQ • Article 64",
-    "explanation": "Under Article 64, the Vice-President of India is the ex-officio Chairman of the Council of States (Rajya Sabha)."
+    "explanation": "Under Article 64, the Vice-President of India is the ex-officio Chairman of the Council of States (Rajya Sabha).",
+    "ig_media_id": "18140944048723139",
+    "yt_video_id": "ke3y4ibJhgQ"
   },
   {
     "id": "viral_polity_18",
