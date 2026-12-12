@@ -2861,7 +2861,7 @@
   },
   {
     "id": "viral_static_03",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • STATIC GK",
     "curiosity_tag": "Bharat Ratna First Foreigner Trap!",
@@ -2888,7 +2888,9 @@
     ],
     "correct_answer": "(b) Khan Abdul Ghaffar Khan",
     "verified_source": "SSC CGL Official PYQ • Static GK",
-    "explanation": "Khan Abdul Ghaffar Khan ('Frontier Gandhi') received Bharat Ratna in 1987; Nelson Mandela received it in 1990."
+    "explanation": "Khan Abdul Ghaffar Khan ('Frontier Gandhi') received Bharat Ratna in 1987; Nelson Mandela received it in 1990.",
+    "ig_media_id": "18103902365548118",
+    "yt_video_id": "LY7O51G7fgg"
   },
   {
     "id": "viral_static_04",
