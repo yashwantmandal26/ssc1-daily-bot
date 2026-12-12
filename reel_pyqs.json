@@ -1235,7 +1235,7 @@
   },
   {
     "id": "viral_polity_18",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Article 17 vs 18 Confusion!",
@@ -1262,7 +1262,9 @@
     ],
     "correct_answer": "(c) Article 17",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 11 Polity",
-    "explanation": "Article 17 abolishes Untouchability in any form. Article 18 abolishes Titles (except military and academic distinctions)."
+    "explanation": "Article 17 abolishes Untouchability in any form. Article 18 abolishes Titles (except military and academic distinctions).",
+    "ig_media_id": "18098848577694612",
+    "yt_video_id": "W73-gDDbiBA"
   },
   {
     "id": "viral_polity_19",
