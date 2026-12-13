@@ -2898,7 +2898,7 @@
   },
   {
     "id": "viral_static_04",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • STATIC GK",
     "curiosity_tag": "UN Headquarters City Trap!",
@@ -2925,7 +2925,9 @@
     ],
     "correct_answer": "(c) The Hague (Netherlands)",
     "verified_source": "SSC CGL Official PYQ • Static GK",
-    "explanation": "ICJ is the only principal organ of the UN located outside New York - it is at the Peace Palace in The Hague, Netherlands."
+    "explanation": "ICJ is the only principal organ of the UN located outside New York - it is at the Peace Palace in The Hague, Netherlands.",
+    "ig_media_id": "18122917204974152",
+    "yt_video_id": "fGSYyy-_yrc"
   },
   {
     "id": "viral_static_05",
