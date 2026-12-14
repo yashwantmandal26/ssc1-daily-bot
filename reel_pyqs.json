@@ -1365,7 +1365,7 @@
   },
   {
     "id": "viral_polity_22",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "8th Schedule Languages Trap!",
@@ -1392,7 +1392,9 @@
     ],
     "correct_answer": "(c) 22 languages",
     "verified_source": "SSC CGL Official PYQ • Constitution of India",
-    "explanation": "Originally there were 14 languages in the 8th Schedule; today there are 22 (English is NOT in the 8th Schedule!)."
+    "explanation": "Originally there were 14 languages in the 8th Schedule; today there are 22 (English is NOT in the 8th Schedule!).",
+    "ig_media_id": "17930288097204987",
+    "yt_video_id": "lxi9H6vGVmM"
   },
   {
     "id": "viral_polity_23",
