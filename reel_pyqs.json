@@ -2966,7 +2966,7 @@
   },
   {
     "id": "viral_static_06",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • STATIC GK",
     "curiosity_tag": "UNESCO Heritage Site Trap!",
@@ -2993,7 +2993,9 @@
     ],
     "correct_answer": "(b) Narasimhadeva I",
     "verified_source": "SSC CGL Official PYQ • NCERT Art & Culture",
-    "explanation": "King Narasimhadeva I built the Konark Sun Temple (Odisha, also called Black Pagoda) in the 13th century CE."
+    "explanation": "King Narasimhadeva I built the Konark Sun Temple (Odisha, also called Black Pagoda) in the 13th century CE.",
+    "ig_media_id": "17898769308617541",
+    "yt_video_id": "Ic4wxzvGxPU"
   },
   {
     "id": "viral_static_07",
