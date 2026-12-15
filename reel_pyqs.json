@@ -979,7 +979,7 @@
   },
   {
     "id": "viral_polity_10",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "85% Mix Up Art. 352 & 356!",
@@ -1006,7 +1006,9 @@
     ],
     "correct_answer": "(c) Article 360",
     "verified_source": "SSC CGL Official PYQ • Constitution of India",
-    "explanation": "Art. 352 = National Emergency, Art. 356 = President's Rule, Art. 360 = Financial Emergency (never imposed in India so far)."
+    "explanation": "Art. 352 = National Emergency, Art. 356 = President's Rule, Art. 360 = Financial Emergency (never imposed in India so far).",
+    "ig_media_id": "17963007561266895",
+    "yt_video_id": "kiTQK6s1Bo0"
   },
   {
     "id": "viral_polity_11",
