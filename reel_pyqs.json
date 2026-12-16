@@ -1045,7 +1045,7 @@
   },
   {
     "id": "viral_polity_12",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "90% Guess Chief Justice of India!",
@@ -1072,7 +1072,9 @@
     ],
     "correct_answer": "(c) Vice-President of India",
     "verified_source": "SSC CGL Official PYQ • Article 56(1)(a)",
-    "explanation": "The President submits his resignation to the Vice-President, who must immediately inform the Speaker of Lok Sabha."
+    "explanation": "The President submits his resignation to the Vice-President, who must immediately inform the Speaker of Lok Sabha.",
+    "ig_media_id": "18033103952869119",
+    "yt_video_id": "Ao3LBkWcl0U"
   },
   {
     "id": "viral_polity_13",
