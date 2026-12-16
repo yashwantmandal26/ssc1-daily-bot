@@ -1400,7 +1400,7 @@
   },
   {
     "id": "viral_polity_23",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Right to Education Article Trap!",
@@ -1427,7 +1427,9 @@
     ],
     "correct_answer": "(b) Article 21A",
     "verified_source": "SSC CGL Official PYQ • 86th Amendment Act (2002)",
-    "explanation": "Article 21A was inserted by the 86th Constitutional Amendment Act, 2002 making elementary education a Fundamental Right."
+    "explanation": "Article 21A was inserted by the 86th Constitutional Amendment Act, 2002 making elementary education a Fundamental Right.",
+    "ig_media_id": "18188593477437912",
+    "yt_video_id": "0vIYdUV8Te8"
   },
   {
     "id": "viral_polity_24",
