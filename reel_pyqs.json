@@ -1078,7 +1078,7 @@
   },
   {
     "id": "viral_polity_13",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Tricky Voting Age Amendment!",
@@ -1105,7 +1105,9 @@
     ],
     "correct_answer": "(c) 61st Amendment",
     "verified_source": "SSC CGL Official PYQ • 61st Amendment Act (1988)",
-    "explanation": "The 61st Constitutional Amendment Act (1988, effective 1989) amended Article 326 to lower the voting age from 21 to 18."
+    "explanation": "The 61st Constitutional Amendment Act (1988, effective 1989) amended Article 326 to lower the voting age from 21 to 18.",
+    "ig_media_id": "18224137633351370",
+    "yt_video_id": "buAQ_spbpIM"
   },
   {
     "id": "viral_polity_14",
