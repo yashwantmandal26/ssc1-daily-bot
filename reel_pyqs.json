@@ -1435,7 +1435,7 @@
   },
   {
     "id": "viral_polity_24",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Max Gap Between Sessions Trap!",
@@ -1462,7 +1462,9 @@
     ],
     "correct_answer": "(c) 6 months",
     "verified_source": "SSC CGL Official PYQ • Article 85(1)",
-    "explanation": "Under Article 85(1), Parliament must meet at least twice a year with no more than a 6-month gap between two sessions."
+    "explanation": "Under Article 85(1), Parliament must meet at least twice a year with no more than a 6-month gap between two sessions.",
+    "ig_media_id": "18382413019240116",
+    "yt_video_id": "VCsJh1UfRyI"
   },
   {
     "id": "viral_history_05",
