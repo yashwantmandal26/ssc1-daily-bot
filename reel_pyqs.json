@@ -1565,7 +1565,7 @@
   },
   {
     "id": "viral_history_08",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Repeated 7x+ in SSC CGL!",
@@ -1592,7 +1592,9 @@
     ],
     "correct_answer": "(b) Raja Ram Mohan Roy",
     "verified_source": "SSC CGL Official PYQ • NCERT Modern History",
-    "explanation": "Raja Ram Mohan Roy founded Brahmo Samaj (1828). Swami Dayananda Saraswati founded Arya Samaj (1875)."
+    "explanation": "Raja Ram Mohan Roy founded Brahmo Samaj (1828). Swami Dayananda Saraswati founded Arya Samaj (1875).",
+    "ig_media_id": "17977660572186985",
+    "yt_video_id": "w75HC1EDeZM"
   },
   {
     "id": "viral_history_09",
