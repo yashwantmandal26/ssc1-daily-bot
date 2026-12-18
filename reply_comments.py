@@ -249,40 +249,6 @@ def fetch_comments(media_id: str, token: str) -> list[dict]:
     return data.get("data", [])
 
 
-def like_comment(ig_user_id: str, comment_id: str, token: str) -> tuple[bool, bool]:
-    """
-    Like a comment via official Meta User Likes API (requires instagram_manage_engagement).
-    Returns (liked_ok, permission_blocked).
-    """
-    if not ig_user_id or token.startswith("IG"):
-        print("Like skipped: IG_USER_ID missing or IG token used (requires Facebook/Unified Login EAA token).")
-        return False, True
-    try:
-        resp = requests.post(
-            f"https://graph.facebook.com/v27.0/{ig_user_id}/likes",
-            data={"comment_id": comment_id, "access_token": token},
-            timeout=20,
-        )
-        data = resp.json() if resp.text else {}
-        if resp.status_code < 400 and data.get("success", True):
-            print(f"Liked comment {comment_id}! Response: {data}")
-            return True, False
-        err = data.get("error") or {}
-        err_code = err.get("code")
-        err_msg = str(err.get("message") or resp.text).lower()
-        perm_blocked = (
-            err_code in (10, 200)
-            or (err_code == 100 and err.get("error_subcode") == 33)
-            or "permission" in err_msg
-            or "instagram_manage_engagement" in err_msg
-        )
-        print(f"Like failed (ensure instagram_manage_engagement is granted on token): {resp.status_code} {resp.text}")
-        return False, perm_blocked
-    except Exception as exc:
-        print(f"Like error: {exc}")
-        return False, False
-
-
 def post_reply(comment_id: str, message: str, token: str) -> dict:
     resp = requests.post(
         f"{IG_API_BASE}/{comment_id}/replies",
@@ -321,7 +287,6 @@ def collect_recent_posts() -> list[tuple[str, dict, bool]]:
 
 def main() -> None:
     token = os.environ.get("IG_ACCESS_TOKEN", "").strip()
-    ig_user_id = os.environ.get("IG_USER_ID", "").strip()
     if not token:
         raise RuntimeError("Missing IG_ACCESS_TOKEN environment variable.")
 
@@ -331,14 +296,11 @@ def main() -> None:
         return
 
     total_replied = 0
-    total_liked = 0
     max_replies_per_run = 15
-    max_likes_per_run = 40
-    likes_enabled = True
 
     for media_id, quiz, is_carousel in posts:
-        if total_replied >= max_replies_per_run and (not likes_enabled or total_liked >= max_likes_per_run):
-            print("Reached both reply and like caps for this run. Stopping cleanly.")
+        if total_replied >= max_replies_per_run:
+            print("Reached reply cap for this run. Stopping cleanly.")
             break
 
         pool = ReplyStylePool()
@@ -351,8 +313,8 @@ def main() -> None:
             continue
 
         for c in comments:
-            if total_replied >= max_replies_per_run and (not likes_enabled or total_liked >= max_likes_per_run):
-                print("Reached both reply and like caps for this run. Stopping cleanly.")
+            if total_replied >= max_replies_per_run:
+                print("Reached reply cap for this run. Stopping cleanly.")
                 return
 
             username = (c.get("username") or "").strip().lower()
@@ -372,35 +334,13 @@ def main() -> None:
             if already_replied:
                 continue
 
-            # 1. Like ALL legitimate user comments (even if reply is skipped for manual review)
-            liked_now = False
-            if likes_enabled and total_liked < max_likes_per_run:
-                liked_now, perm_blocked = like_comment(ig_user_id, c["id"], token)
-                if liked_now:
-                    total_liked += 1
-                elif perm_blocked:
-                    print("Disabling further comment likes for this run due to missing token permission.")
-                    likes_enabled = False
-
-            # 2. Decide whether to auto-reply
             reply_msg = classify_and_build_reply(comment_text, quiz, pool, is_carousel=is_carousel)
             if not reply_msg:
-                status = "Liked & skipped reply" if liked_now else "Skipped reply"
-                print(f"{status} for @{username} ('{comment_text}') - left for manual review.")
-                if liked_now:
-                    time.sleep(random.uniform(0.8, 1.5))
-                continue
-
-            if total_replied >= max_replies_per_run:
-                print(f"Reply cap reached; skipping reply to @{username} for this run.")
-                if liked_now:
-                    time.sleep(random.uniform(0.8, 1.5))
+                print(f"Skipped reply for @{username} ('{comment_text}') - left for manual review.")
                 continue
 
             print(f"Replying to @{username} ('{comment_text}') -> '{reply_msg}'")
             try:
-                if liked_now:
-                    time.sleep(random.uniform(1.0, 2.2))
                 res = post_reply(c["id"], reply_msg, token)
                 print(f"Replied! Reply ID: {res.get('id')}")
                 total_replied += 1
@@ -408,7 +348,7 @@ def main() -> None:
             except Exception as exc:
                 print(f"Error replying to {c['id']}: {exc}")
 
-    print(f"Done! Total comments liked: {total_liked} | Total new replies sent: {total_replied}")
+    print(f"Done! Total new replies sent: {total_replied}")
 
 
 if __name__ == "__main__":
