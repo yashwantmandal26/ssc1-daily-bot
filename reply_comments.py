@@ -112,9 +112,19 @@ PRAISE_WORDS = {
 POSITIVE_EMOJI_RE = re.compile(r"^[\s🔥❤️💯👏🙌👍✅😍👌🎯📚✨💪🙏]+$")
 
 
+SHORT_SPAM_TOKENS = {"mc", "bc", "f4f", "l4l"}
+SPAM_OR_ABUSE_RE = re.compile(
+    r"\b(?:" + "|".join(re.escape(w) for w in sorted(SHORT_SPAM_TOKENS)) + r")\b"
+)
+
+
 def is_spam_or_abuse(text: str) -> bool:
     low = text.strip().lower()
-    return any(bad in low for bad in SPAM_OR_ABUSE_WORDS)
+    if SPAM_OR_ABUSE_RE.search(low):
+        return True
+    return any(
+        bad in low for bad in SPAM_OR_ABUSE_WORDS if bad not in SHORT_SPAM_TOKENS
+    )
 
 
 def extract_option_letter(text: str) -> str | None:
@@ -260,7 +270,12 @@ def like_comment(ig_user_id: str, comment_id: str, token: str) -> tuple[bool, bo
         err = data.get("error") or {}
         err_code = err.get("code")
         err_msg = str(err.get("message") or resp.text).lower()
-        perm_blocked = err_code in (10, 200) or "permission" in err_msg or "instagram_manage_engagement" in err_msg
+        perm_blocked = (
+            err_code in (10, 200)
+            or (err_code == 100 and err.get("error_subcode") == 33)
+            or "permission" in err_msg
+            or "instagram_manage_engagement" in err_msg
+        )
         print(f"Like failed (ensure instagram_manage_engagement is granted on token): {resp.status_code} {resp.text}")
         return False, perm_blocked
     except Exception as exc:
