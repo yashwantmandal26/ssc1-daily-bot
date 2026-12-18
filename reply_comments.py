@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """
-Smart All-Scenario Official Meta API Auto-Reply Bot (@ssc1.daily) - v2
-----------------------------------------------------------------------
+Smart All-Scenario Official Meta API Auto-Reply & Auto-Like Bot (@ssc1.daily) - v3
+----------------------------------------------------------------------------------
 Handles every real-world Instagram comment scenario cleanly at Rs 0/month:
+  - Likes ALL legitimate user comments (except own comments and spam/abuse),
+    even when auto-reply is skipped for manual review.
   1. Option guess (A/B/C/D or answer text) -> non-repeating short/detailed reply
   2. Mini Mock score (3/3, 2/3, 1/3, 0/3)  -> tailored encouragement
   3. "Why / Explain / Wrong / Galat"       -> verified NCERT source + explanation
   4. Tagging a friend (@username)          -> fun study-buddy challenge reply
   5. Praise / Thanks / Positive Emojis     -> natural short gratitude + occasional follow nudge
-  6. General exam doubts / Spam / Hate / Unknown text -> SKIPPED safely for manual review
+  6. General exam doubts / Unknown text    -> LIKED, reply skipped safely for manual review
+  7. Spam / Links / Abuse                  -> SKIPPED completely (no like, no reply)
 """
 
 import json
@@ -109,6 +112,11 @@ PRAISE_WORDS = {
 POSITIVE_EMOJI_RE = re.compile(r"^[\s🔥❤️💯👏🙌👍✅😍👌🎯📚✨💪🙏]+$")
 
 
+def is_spam_or_abuse(text: str) -> bool:
+    low = text.strip().lower()
+    return any(bad in low for bad in SPAM_OR_ABUSE_WORDS)
+
+
 def extract_option_letter(text: str) -> str | None:
     cleaned = text.strip().lower()
     # Avoid misreading long sentences containing the article "a"
@@ -145,7 +153,7 @@ class ReplyStylePool:
         if not self.pools[bucket]:
             self.pools[bucket] = random.sample(self.base_map[bucket], len(self.base_map[bucket]))
         tpl = self.pools[bucket].pop()
-        return tpl.format(ans=ans, expl=expl, src=src).replace("—", "-")
+        return tpl.format(ans=ans, expl=expl, src=src).replace("\u2014", "-")
 
 
 def classify_and_build_reply(
@@ -158,7 +166,7 @@ def classify_and_build_reply(
         return None
 
     # 1. Safety filter: skip spam, links, promo, or abusive comments
-    if any(bad in low for bad in SPAM_OR_ABUSE_WORDS):
+    if is_spam_or_abuse(raw):
         return None
 
     # 2. Mini Mock Carousel score comments (e.g., "3/3", "2/3", "1/3", "0/3")
@@ -172,12 +180,12 @@ def classify_and_build_reply(
                 return pool.pick("score_2")
             return pool.pick("score_low")
 
-    correct_ans = quiz.get("correct_answer", "").strip().replace("—", "-")
-    explanation = quiz.get("explanation", "").strip().replace("—", "-")
-    source = quiz.get("verified_source", "Official SSC PYQ & NCERT").strip().replace("—", "-")
+    correct_ans = quiz.get("correct_answer", "").strip().replace("\u2014", "-")
+    explanation = quiz.get("explanation", "").strip().replace("\u2014", "-")
+    source = quiz.get("verified_source", "Official SSC PYQ & NCERT").strip().replace("\u2014", "-")
     if not explanation and quiz.get("revision_notes"):
         n0 = quiz["revision_notes"][0]
-        explanation = f"{n0.get('label', '')}: {n0.get('detail', '')}".strip(": ").replace("—", "-")
+        explanation = f"{n0.get('label', '')}: {n0.get('detail', '')}".strip(": ").replace("\u2014", "-")
 
     # 3. Tagging a friend (e.g., "@rohit_sharma" or "@friend solve this")
     if re.match(r"^@[a-zA-Z0-9._]+(\s+@[a-zA-Z0-9._]+)*$", raw):
@@ -202,7 +210,7 @@ def classify_and_build_reply(
         if words & EXPLAIN_TRIGGER_WORDS and explanation:
             return pool.pick("explain", ans=correct_ans, expl=explanation, src=source)
 
-    # 6. General question mark (e.g., "Sir SSC CGL exam date kab hai?") -> skip for manual reply
+    # 6. General question mark (e.g., "Sir SSC CGL exam date kab hai?") -> skip reply for manual review
     if "?" in raw:
         return None
 
@@ -211,7 +219,7 @@ def classify_and_build_reply(
     if POSITIVE_EMOJI_RE.match(raw) or (words & PRAISE_WORDS):
         return pool.pick("praise", ans=correct_ans, expl=explanation, src=source)
 
-    # 8. Anything unrecognized -> skip safely rather than sending an awkward canned reply
+    # 8. Anything unrecognized -> skip reply safely rather than sending an awkward canned reply
     return None
 
 
@@ -231,11 +239,14 @@ def fetch_comments(media_id: str, token: str) -> list[dict]:
     return data.get("data", [])
 
 
-def like_comment(ig_user_id: str, comment_id: str, token: str) -> bool:
-    """Like a comment via official Meta User Likes API (requires instagram_manage_engagement)."""
+def like_comment(ig_user_id: str, comment_id: str, token: str) -> tuple[bool, bool]:
+    """
+    Like a comment via official Meta User Likes API (requires instagram_manage_engagement).
+    Returns (liked_ok, permission_blocked).
+    """
     if not ig_user_id or token.startswith("IG"):
         print("Like skipped: IG_USER_ID missing or IG token used (requires Facebook/Unified Login EAA token).")
-        return False
+        return False, True
     try:
         resp = requests.post(
             f"https://graph.facebook.com/v27.0/{ig_user_id}/likes",
@@ -245,12 +256,16 @@ def like_comment(ig_user_id: str, comment_id: str, token: str) -> bool:
         data = resp.json() if resp.text else {}
         if resp.status_code < 400 and data.get("success", True):
             print(f"Liked comment {comment_id}! Response: {data}")
-            return True
+            return True, False
+        err = data.get("error") or {}
+        err_code = err.get("code")
+        err_msg = str(err.get("message") or resp.text).lower()
+        perm_blocked = err_code in (10, 200) or "permission" in err_msg or "instagram_manage_engagement" in err_msg
         print(f"Like failed (ensure instagram_manage_engagement is granted on token): {resp.status_code} {resp.text}")
-        return False
+        return False, perm_blocked
     except Exception as exc:
         print(f"Like error: {exc}")
-        return False
+        return False, False
 
 
 def post_reply(comment_id: str, message: str, token: str) -> dict:
@@ -266,13 +281,13 @@ def post_reply(comment_id: str, message: str, token: str) -> dict:
 
 
 def collect_recent_posts() -> list[tuple[str, dict, bool]]:
-    """Returns list of (media_id, quiz_dict, is_carousel) deduplicated by media_id."""
+    """Returns list of (media_id, quiz_dict, is_carousel) newest-first, deduplicated by media_id."""
     seen: set[str] = set()
     items: list[tuple[str, dict, bool]] = []
 
     if REEL_PYQS_PATH.exists():
         reels = json.loads(REEL_PYQS_PATH.read_text(encoding="utf-8"))
-        for q in [x for x in reels if x.get("posted") and x.get("ig_media_id")][-20:]:
+        for q in reversed([x for x in reels if x.get("posted") and x.get("ig_media_id")][-20:]):
             mid = str(q["ig_media_id"])
             if mid not in seen:
                 seen.add(mid)
@@ -280,7 +295,7 @@ def collect_recent_posts() -> list[tuple[str, dict, bool]]:
 
     if CAROUSEL_PYQS_PATH.exists():
         carousels = json.loads(CAROUSEL_PYQS_PATH.read_text(encoding="utf-8"))
-        for q in [x for x in carousels if x.get("posted") and x.get("ig_media_id")][-15:]:
+        for q in reversed([x for x in carousels if x.get("posted") and x.get("ig_media_id")][-15:]):
             mid = str(q["ig_media_id"])
             if mid not in seen:
                 seen.add(mid)
@@ -303,8 +318,14 @@ def main() -> None:
     total_replied = 0
     total_liked = 0
     max_replies_per_run = 15
+    max_likes_per_run = 40
+    likes_enabled = True
 
     for media_id, quiz, is_carousel in posts:
+        if total_replied >= max_replies_per_run and (not likes_enabled or total_liked >= max_likes_per_run):
+            print("Reached both reply and like caps for this run. Stopping cleanly.")
+            break
+
         pool = ReplyStylePool()
         kind = "Carousel" if is_carousel else "Reel"
         print(f"Checking comments on {kind} {quiz['id']} (Media ID: {media_id})...")
@@ -315,29 +336,56 @@ def main() -> None:
             continue
 
         for c in comments:
-            if total_replied >= max_replies_per_run:
-                print("Reached max replies cap for this run. Stopping cleanly.")
+            if total_replied >= max_replies_per_run and (not likes_enabled or total_liked >= max_likes_per_run):
+                print("Reached both reply and like caps for this run. Stopping cleanly.")
                 return
 
             username = (c.get("username") or "").strip().lower()
             if username == OWN_USERNAME:
                 continue
 
-            existing_replies = (c.get("replies") or {}).get("data", [])
-            if any((r.get("username") or "").strip().lower() == OWN_USERNAME for r in existing_replies):
+            comment_text = (c.get("text") or "").strip()
+            if not comment_text or is_spam_or_abuse(comment_text):
+                print(f"Skipped spam/empty comment from @{username} ('{comment_text}').")
                 continue
 
-            comment_text = (c.get("text") or "").strip()
+            existing_replies = (c.get("replies") or {}).get("data", [])
+            already_replied = any(
+                (r.get("username") or "").strip().lower() == OWN_USERNAME
+                for r in existing_replies
+            )
+            if already_replied:
+                continue
+
+            # 1. Like ALL legitimate user comments (even if reply is skipped for manual review)
+            liked_now = False
+            if likes_enabled and total_liked < max_likes_per_run:
+                liked_now, perm_blocked = like_comment(ig_user_id, c["id"], token)
+                if liked_now:
+                    total_liked += 1
+                elif perm_blocked:
+                    print("Disabling further comment likes for this run due to missing token permission.")
+                    likes_enabled = False
+
+            # 2. Decide whether to auto-reply
             reply_msg = classify_and_build_reply(comment_text, quiz, pool, is_carousel=is_carousel)
             if not reply_msg:
-                print(f"Skipped @{username} ('{comment_text}') for manual review.")
+                status = "Liked & skipped reply" if liked_now else "Skipped reply"
+                print(f"{status} for @{username} ('{comment_text}') - left for manual review.")
+                if liked_now:
+                    time.sleep(random.uniform(0.8, 1.5))
+                continue
+
+            if total_replied >= max_replies_per_run:
+                print(f"Reply cap reached; skipping reply to @{username} for this run.")
+                if liked_now:
+                    time.sleep(random.uniform(0.8, 1.5))
                 continue
 
             print(f"Replying to @{username} ('{comment_text}') -> '{reply_msg}'")
             try:
-                if like_comment(ig_user_id, c["id"], token):
-                    total_liked += 1
-                time.sleep(random.uniform(1.0, 2.2))
+                if liked_now:
+                    time.sleep(random.uniform(1.0, 2.2))
                 res = post_reply(c["id"], reply_msg, token)
                 print(f"Replied! Reply ID: {res.get('id')}")
                 total_replied += 1
