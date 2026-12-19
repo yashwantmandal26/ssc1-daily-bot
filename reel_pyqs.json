@@ -3232,7 +3232,7 @@
   },
   {
     "id": "viral_computer_10",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL TIER-2 • COMPUTER",
     "curiosity_tag": "OSI Model Layers Trap!",
@@ -3259,7 +3259,9 @@
     ],
     "correct_answer": "(c) 7 layers",
     "verified_source": "SSC CGL Tier-2 Official PYQ • Computer Networks",
-    "explanation": "OSI has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application."
+    "explanation": "OSI has 7 layers: Physical, Data Link, Network, Transport, Session, Presentation, Application.",
+    "ig_media_id": "17950597842367834",
+    "yt_video_id": "hIjc9sRJ5ag"
   },
   {
     "id": "viral_computer_11",
