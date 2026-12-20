@@ -1631,7 +1631,7 @@
   },
   {
     "id": "viral_history_10",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Harappan Dockyard Classic!",
@@ -1658,7 +1658,9 @@
     ],
     "correct_answer": "(c) Lothal",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 12 History",
-    "explanation": "Lothal (in Gujarat, on Bhogava river) had a brick-built tidal dockyard. Kalibangan is famous for ploughed field evidence."
+    "explanation": "Lothal (in Gujarat, on Bhogava river) had a brick-built tidal dockyard. Kalibangan is famous for ploughed field evidence.",
+    "ig_media_id": "18121921294823780",
+    "yt_video_id": "QDhZIzn10pU"
   },
   {
     "id": "viral_history_11",
