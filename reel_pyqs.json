@@ -1342,7 +1342,7 @@
   },
   {
     "id": "viral_polity_21",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • POLITY",
     "curiosity_tag": "Attorney General Article Check!",
@@ -1369,7 +1369,9 @@
     ],
     "correct_answer": "(c) Attorney General of India",
     "verified_source": "SSC CGL Official PYQ • Article 76",
-    "explanation": "Under Article 76, the Attorney General of India is the chief legal advisor and highest law officer of the Government of India."
+    "explanation": "Under Article 76, the Attorney General of India is the chief legal advisor and highest law officer of the Government of India.",
+    "ig_media_id": "18188358478422457",
+    "yt_video_id": "_sexX01uXds"
   },
   {
     "id": "viral_polity_22",
