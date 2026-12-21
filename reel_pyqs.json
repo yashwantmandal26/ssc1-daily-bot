@@ -3331,7 +3331,7 @@
   },
   {
     "id": "viral_eng_02",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • ONE WORD",
     "curiosity_tag": "High-Frequency One-Word PYQ!",
@@ -3358,7 +3358,9 @@
     ],
     "correct_answer": "(b) Stoic",
     "verified_source": "SSC CGL Official PYQ • Blackbook High-Freq",
-    "explanation": "Stoic = endures pain/hardship without showing feelings. Altruist = selfless helper; Cynic = distrusts human sincerity."
+    "explanation": "Stoic = endures pain/hardship without showing feelings. Altruist = selfless helper; Cynic = distrusts human sincerity.",
+    "ig_media_id": "17927467335459761",
+    "yt_video_id": "vex6oCY9m9k"
   },
   {
     "id": "viral_eng_03",
