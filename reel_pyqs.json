@@ -1792,7 +1792,7 @@
   },
   {
     "id": "viral_history_15",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Mughal Architecture Trap!",
@@ -1819,7 +1819,9 @@
     ],
     "correct_answer": "(b) Akbar",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 7 History",
-    "explanation": "Emperor Akbar built the Buland Darwaza (Gate of Victory) to commemorate his victory over Gujarat."
+    "explanation": "Emperor Akbar built the Buland Darwaza (Gate of Victory) to commemorate his victory over Gujarat.",
+    "ig_media_id": "17869260828695292",
+    "yt_video_id": "BfSzSbkSbkA"
   },
   {
     "id": "viral_history_16",
