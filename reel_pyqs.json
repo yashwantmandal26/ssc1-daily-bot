@@ -3399,7 +3399,7 @@
   },
   {
     "id": "viral_eng_04",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GRAMMAR TRAP",
     "curiosity_tag": "Classic Subject-Verb Trap!",
@@ -3426,7 +3426,8 @@
     ],
     "correct_answer": "(c) were",
     "verified_source": "SSC CGL Official PYQ • Grammar Golden Rule",
-    "explanation": "With 'Neither...nor' / 'Either...or', the verb agrees with the NEARER subject ('students' = plural -> 'were')."
+    "explanation": "With 'Neither...nor' / 'Either...or', the verb agrees with the NEARER subject ('students' = plural -> 'were').",
+    "ig_media_id": "18116876309222256"
   },
   {
     "id": "viral_eng_05",
