@@ -1474,7 +1474,7 @@
   },
   {
     "id": "viral_history_05",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "85% Mix Up 1857 Centers!",
@@ -1501,7 +1501,9 @@
     ],
     "correct_answer": "(b) Begum Hazrat Mahal",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 8 History",
-    "explanation": "Begum Hazrat Mahal led at Lucknow; Nana Saheb at Kanpur; Kunwar Singh at Jagdishpur (Bihar); Rani Lakshmibai at Jhansi."
+    "explanation": "Begum Hazrat Mahal led at Lucknow; Nana Saheb at Kanpur; Kunwar Singh at Jagdishpur (Bihar); Rani Lakshmibai at Jhansi.",
+    "ig_media_id": "18124422080061519",
+    "yt_video_id": "kn-WYLNh9uE"
   },
   {
     "id": "viral_history_06",
