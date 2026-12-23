@@ -1827,7 +1827,7 @@
   },
   {
     "id": "viral_history_16",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Book & Author Classic PYQ!",
@@ -1854,7 +1854,9 @@
     ],
     "correct_answer": "(b) Kautilya (Chanakya)",
     "verified_source": "SSC CGL Official PYQ • NCERT Ancient History",
-    "explanation": "Kautilya (also known as Chanakya / Vishnugupta) wrote Arthashastra. Megasthenes wrote 'Indica'."
+    "explanation": "Kautilya (also known as Chanakya / Vishnugupta) wrote Arthashastra. Megasthenes wrote 'Indica'.",
+    "ig_media_id": "18084614090751606",
+    "yt_video_id": "Z7Z0-iPkspM"
   },
   {
     "id": "viral_history_17",
