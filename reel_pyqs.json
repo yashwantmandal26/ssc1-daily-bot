@@ -1540,7 +1540,7 @@
   },
   {
     "id": "viral_history_07",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Permanent Settlement Governor Trap!",
@@ -1567,7 +1567,9 @@
     ],
     "correct_answer": "(b) Lord Cornwallis",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 8 History",
-    "explanation": "Lord Cornwallis introduced Permanent Settlement in 1793 in Bengal, Bihar, and Odisha. Lord Dalhousie introduced Doctrine of Lapse."
+    "explanation": "Lord Cornwallis introduced Permanent Settlement in 1793 in Bengal, Bihar, and Odisha. Lord Dalhousie introduced Doctrine of Lapse.",
+    "ig_media_id": "18082931987740840",
+    "yt_video_id": "3dtHbZF-ihM"
   },
   {
     "id": "viral_history_08",
