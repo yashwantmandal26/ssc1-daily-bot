@@ -1862,7 +1862,7 @@
   },
   {
     "id": "viral_history_17",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Dandi March Start Date Trap!",
@@ -1889,7 +1889,9 @@
     ],
     "correct_answer": "(b) Sabarmati Ashram",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 10 History",
-    "explanation": "Gandhi began the 240-mile march from Sabarmati Ashram (Ahmedabad) on 12 March 1930 and reached Dandi on 6 April 1930."
+    "explanation": "Gandhi began the 240-mile march from Sabarmati Ashram (Ahmedabad) on 12 March 1930 and reached Dandi on 6 April 1930.",
+    "ig_media_id": "17972741052213313",
+    "yt_video_id": "audDiD9o5CI"
   },
   {
     "id": "viral_geo_05",
