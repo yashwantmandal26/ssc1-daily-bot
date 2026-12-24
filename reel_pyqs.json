@@ -3497,7 +3497,7 @@
   },
   {
     "id": "viral_eng_07",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GRAMMAR TRAP",
     "curiosity_tag": "Scarcely / Hardly Pair Trap!",
@@ -3524,6 +3524,8 @@
     ],
     "correct_answer": "(c) when",
     "verified_source": "SSC CGL Official PYQ • Grammar Golden Rule",
-    "explanation": "'Hardly / Scarcely' is ALWAYS paired with 'when' (or 'before'). 'No sooner' is paired with 'than'!"
+    "explanation": "'Hardly / Scarcely' is ALWAYS paired with 'when' (or 'before'). 'No sooner' is paired with 'than'!",
+    "ig_media_id": "18026295938730563",
+    "yt_video_id": "TOeOxjERz8k"
   }
 ]
