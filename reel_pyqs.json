@@ -1606,7 +1606,7 @@
   },
   {
     "id": "viral_history_09",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Delhi Sultanate Chronology Trap!",
@@ -1633,7 +1633,8 @@
     ],
     "correct_answer": "(b) Tughlaq Dynasty",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 7 History",
-    "explanation": "Delhi Sultanate order: Slave -> Khilji -> Tughlaq -> Sayyid -> Lodi (1206 to 1526)."
+    "explanation": "Delhi Sultanate order: Slave -> Khilji -> Tughlaq -> Sayyid -> Lodi (1206 to 1526).",
+    "ig_media_id": "18504141532113243"
   },
   {
     "id": "viral_history_10",
