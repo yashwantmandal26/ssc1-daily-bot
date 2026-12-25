@@ -1671,7 +1671,7 @@
   },
   {
     "id": "viral_history_11",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "INC First Woman President Trap!",
@@ -1698,7 +1698,9 @@
     ],
     "correct_answer": "(b) Annie Besant",
     "verified_source": "SSC CGL Official PYQ • NCERT Modern History",
-    "explanation": "Annie Besant was the first woman INC President (Calcutta, 1917). Sarojini Naidu was the first INDIAN woman President (Kanpur, 1925)."
+    "explanation": "Annie Besant was the first woman INC President (Calcutta, 1917). Sarojini Naidu was the first INDIAN woman President (Kanpur, 1925).",
+    "ig_media_id": "18216359392371343",
+    "yt_video_id": "gnPIlCbI1vM"
   },
   {
     "id": "viral_history_12",
