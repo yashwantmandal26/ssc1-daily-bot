@@ -1931,7 +1931,7 @@
   },
   {
     "id": "viral_geo_06",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "Longest River vs Largest Basin!",
@@ -1958,7 +1958,9 @@
     ],
     "correct_answer": "(b) Godavari",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 9 Geography",
-    "explanation": "Godavari (~1,465 km, rising at Trimbakeshwar, Maharashtra) is the longest peninsular river and is called 'Dakshin Ganga'."
+    "explanation": "Godavari (~1,465 km, rising at Trimbakeshwar, Maharashtra) is the longest peninsular river and is called 'Dakshin Ganga'.",
+    "ig_media_id": "18118392587139894",
+    "yt_video_id": "BJGVai6s5D0"
   },
   {
     "id": "viral_geo_07",
