@@ -1737,7 +1737,7 @@
   },
   {
     "id": "viral_history_13",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Partition of Bengal Viceroy Trap!",
@@ -1764,7 +1764,9 @@
     ],
     "correct_answer": "(b) Lord Curzon",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 8 History",
-    "explanation": "Lord Curzon announced the Partition of Bengal (effective 16 Oct 1905). Lord Hardinge II annulled it in 1911."
+    "explanation": "Lord Curzon announced the Partition of Bengal (effective 16 Oct 1905). Lord Hardinge II annulled it in 1911.",
+    "ig_media_id": "17924978082542977",
+    "yt_video_id": "e2Rrgzh4xm0"
   },
   {
     "id": "viral_history_14",
