@@ -1770,7 +1770,7 @@
   },
   {
     "id": "viral_history_14",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • HISTORY",
     "curiosity_tag": "Chauri Chaura Movement Trap!",
@@ -1797,7 +1797,9 @@
     ],
     "correct_answer": "(b) Non-Cooperation Movement",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 10 History",
-    "explanation": "After a violent mob set fire to a police station at Chauri Chaura (Gorakhpur, Feb 1922), Gandhi withdrew the Non-Cooperation Movement."
+    "explanation": "After a violent mob set fire to a police station at Chauri Chaura (Gorakhpur, Feb 1922), Gandhi withdrew the Non-Cooperation Movement.",
+    "ig_media_id": "18051053405823199",
+    "yt_video_id": "m0P9LCAxUEQ"
   },
   {
     "id": "viral_history_15",
