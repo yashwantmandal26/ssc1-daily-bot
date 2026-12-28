@@ -1968,7 +1968,7 @@
   },
   {
     "id": "viral_geo_07",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "IST Meridian Longitude Trap!",
@@ -1995,7 +1995,9 @@
     ],
     "correct_answer": "(b) 82°30' E",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 9 Geography",
-    "explanation": "82°30' E passes through Mirzapur (UP) and crosses 5 states: UP, MP, Chhattisgarh, Odisha, and Andhra Pradesh."
+    "explanation": "82°30' E passes through Mirzapur (UP) and crosses 5 states: UP, MP, Chhattisgarh, Odisha, and Andhra Pradesh.",
+    "ig_media_id": "18083774513463678",
+    "yt_video_id": "mWvnbGMslvA"
   },
   {
     "id": "viral_geo_08",
