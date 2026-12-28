@@ -2034,7 +2034,7 @@
   },
   {
     "id": "viral_geo_09",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "Largest Freshwater Lake Trap!",
@@ -2061,7 +2061,9 @@
     ],
     "correct_answer": "(c) Wular Lake",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 9 Geography",
-    "explanation": "Wular Lake (Jammu & Kashmir, tectonic origin) is India's largest freshwater lake. Chilika Lake (Odisha) is the largest brackish/saltwater lagoon."
+    "explanation": "Wular Lake (Jammu & Kashmir, tectonic origin) is India's largest freshwater lake. Chilika Lake (Odisha) is the largest brackish/saltwater lagoon.",
+    "ig_media_id": "18100294343172779",
+    "yt_video_id": "JVtb0Hj9ESA"
   },
   {
     "id": "viral_geo_10",
