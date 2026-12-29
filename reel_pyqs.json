@@ -2067,7 +2067,7 @@
   },
   {
     "id": "viral_geo_10",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "Only Active Volcano in India!",
@@ -2094,7 +2094,9 @@
     ],
     "correct_answer": "(b) Barren Island (Andaman)",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 11 Geography",
-    "explanation": "Barren Island in the Andaman Sea is the only confirmed active volcano in South Asia. Narcondam is dormant."
+    "explanation": "Barren Island in the Andaman Sea is the only confirmed active volcano in South Asia. Narcondam is dormant.",
+    "ig_media_id": "18113760251255769",
+    "yt_video_id": "F40l1vNzhJI"
   },
   {
     "id": "viral_geo_11",
