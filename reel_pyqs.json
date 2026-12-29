@@ -2098,7 +2098,7 @@
   },
   {
     "id": "viral_geo_11",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "Black Soil Cotton Trap!",
@@ -2125,7 +2125,9 @@
     ],
     "correct_answer": "(c) Black Soil",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 10 Geography",
-    "explanation": "Black Soil (Regur / Black Cotton Soil) is formed from Deccan Trap lava rocks and retains moisture exceptionally well."
+    "explanation": "Black Soil (Regur / Black Cotton Soil) is formed from Deccan Trap lava rocks and retains moisture exceptionally well.",
+    "ig_media_id": "17954694816377612",
+    "yt_video_id": "uaKHC35ZuqI"
   },
   {
     "id": "viral_geo_12",
