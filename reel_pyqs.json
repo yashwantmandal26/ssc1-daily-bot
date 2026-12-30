@@ -2133,7 +2133,7 @@
   },
   {
     "id": "viral_geo_12",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "Planet Rotation Direction Trap!",
@@ -2160,7 +2160,9 @@
     ],
     "correct_answer": "(c) Venus",
     "verified_source": "SSC CGL Official PYQ • NCERT Class 6 Geography",
-    "explanation": "Venus and Uranus are the only two planets that rotate clockwise (East to West); all other planets rotate West to East."
+    "explanation": "Venus and Uranus are the only two planets that rotate clockwise (East to West); all other planets rotate West to East.",
+    "ig_media_id": "18140456938739403",
+    "yt_video_id": "yhg8BqewNxk"
   },
   {
     "id": "viral_geo_13",
