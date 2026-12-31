@@ -2265,7 +2265,7 @@
   },
   {
     "id": "viral_geo_16",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "Coastline Length Trap!",
@@ -2292,7 +2292,9 @@
     ],
     "correct_answer": "(c) Gujarat",
     "verified_source": "SSC CGL Official PYQ • NCERT Geography",
-    "explanation": "Gujarat has the longest coastline among Indian states (~1,214 km), followed by Andhra Pradesh and Tamil Nadu."
+    "explanation": "Gujarat has the longest coastline among Indian states (~1,214 km), followed by Andhra Pradesh and Tamil Nadu.",
+    "ig_media_id": "17892505008625650",
+    "yt_video_id": "00gf81kX860"
   },
   {
     "id": "viral_science_08",
