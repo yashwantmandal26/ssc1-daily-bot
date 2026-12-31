@@ -2166,7 +2166,7 @@
   },
   {
     "id": "viral_geo_13",
-    "posted": false,
+    "posted": true,
     "brand_handle": "@ssc1.daily",
     "exam_tag": "SSC CGL PYQ • GEOGRAPHY",
     "curiosity_tag": "National Park State Trap!",
@@ -2193,7 +2193,9 @@
     ],
     "correct_answer": "(b) Manipur",
     "verified_source": "SSC CGL Official PYQ • NCERT Geography / Static GK",
-    "explanation": "Keibul Lamjao National Park is on Loktak Lake in Manipur and is the last natural habitat of the Sangai (dancing deer)."
+    "explanation": "Keibul Lamjao National Park is on Loktak Lake in Manipur and is the last natural habitat of the Sangai (dancing deer).",
+    "ig_media_id": "17943233577126777",
+    "yt_video_id": "DmkkUsDecRU"
   },
   {
     "id": "viral_geo_14",
