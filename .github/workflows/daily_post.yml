@@ -2,15 +2,12 @@ name: Daily SSC CGL Viral Reel & Mini Mock
 
 on:
   schedule:
-    # 2x Daily at India peak study/scroll times (off-peak cron minutes):
-    # - Morning: 8:17 AM IST (02:47 UTC) -> Daily Viral Open-Loop Quiz Reel (100% Reels growth mode)
-    # - Evening: 7:17 PM IST (13:47 UTC) -> Daily Viral Open-Loop Quiz Reel
-    - cron: '47 2 * * *'
-    - cron: '47 13 * * *'
+    # 1x Daily at India evening peak (6:35 PM IST = 13:05 UTC) + random 5-55 min jitter (~6:40-7:30 PM IST)
+    - cron: '5 13 * * *'
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Post format (auto = 2x/day hybrid schedule, reel = Viral Reel, carousel = 4-Slide Mini Mock)'
+        description: 'Post format (auto = 1x/day Reel schedule, reel = Viral Reel, carousel = 4-Slide Mini Mock)'
         required: false
         default: 'auto'
         type: choice
@@ -28,10 +25,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.11'
 
@@ -43,6 +42,13 @@ jobs:
       - name: Install Python dependencies
         run: |
           pip install -q selenium pillow jinja2 requests
+
+      - name: Random anti-bot upload jitter (schedule only)
+        if: github.event_name == 'schedule'
+        run: |
+          SLEEP_SEC=$(shuf -i 300-3300 -n 1)
+          echo "Sleeping ${SLEEP_SEC}s before rendering/publishing..."
+          sleep "$SLEEP_SEC"
 
       - name: Render Viral Reel or iOS Mini Mock Carousel
         run: |
@@ -59,13 +65,14 @@ jobs:
             git push
           fi
 
-      - name: Publish to Instagram & YouTube Shorts
+      - name: Publish to Instagram
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
-          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
-          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          # YouTube Shorts paused
+          # YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          # YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          # YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
         run: |

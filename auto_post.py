@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
 """
-Viral Hybrid SSC CGL Auto-Publisher (@ssc1.daily) - v6
-------------------------------------------------------
-Runs 2x daily on GitHub Actions (8:17 AM IST & 7:17 PM IST):
-  - Morning (8:17 AM IST):
-      * Mon / Tue / Thu / Fri / Sat -> 7-second 9:16 Exam-Paper Open-Loop Quiz Reel
-      * Wed / Sun                   -> 4-Slide iOS Liquid Glass Light-Orange Mini Mock Carousel
-  - Evening (7:17 PM IST):
-      * Every day (Mon–Sun)         -> 7-second 9:16 Exam-Paper Open-Loop Quiz Reel
+Minimalist SSC CGL Auto-Publisher (@ssc1.daily) - v10
+-----------------------------------------------------
+Runs 1x daily on GitHub Actions (6:35 PM IST + random 5-55 min jitter):
+  - Evening (~6:40 PM - 7:30 PM IST) -> 7-9s 9:16 Minimalist Question-First Quiz Reel
+  - Manual `--mode carousel` remains available for 4-Slide Mini Mock Carousels
 
 Features:
-  - Soft, 100% copyright-free warm ambient lo-fi study pad BGM synthesized locally
+  - 4 rotating minimalist accent themes (Warm Tangerine, Deep Cobalt, Forest Sage, Muted Plum)
+  - Rotating opening hooks, share/save CTAs, bottom CTA pills, and #SSCCGL2027 hashtag sets
+  - Random Reel duration (7, 8, or 9 seconds) with royalty-free BGM or ambient pad fallback
   - Direct Meta Resumable Binary Upload (`rupload.facebook.com`) with `video_url` fallback
   - Detailed container `status_code,status` polling
   - Supports manual override via `--mode auto|reel|carousel`
@@ -53,7 +52,16 @@ IG_API_BASE = (
 )
 
 # IST = UTC+5:30; Wed(2) & Sun(6) morning (<15:00 IST) -> 4-Slide Mini Mock; all other slots -> Viral Reel
-CAROUSEL_WEEKDAYS = set()  # 100% Reels (2/day) until 500+ followers; set {2, 6} to re-enable Carousels
+CAROUSEL_WEEKDAYS = set()  # 100% Reels (1/day) until 500+ followers; set {2, 6} to re-enable Carousels
+
+REEL_DURATIONS = [7, 8, 9]
+REEL_THEMES = ["tangerine", "cobalt", "sage", "plum"]
+REEL_CTA_TEXTS = [
+    "Drop your answer below",
+    "Comment a / b / c / d",
+    "Test your Tier-1 prep",
+    "Guess before checking caption",
+]
 
 
 
@@ -241,7 +249,7 @@ def build_carousel_caption(batch: list[dict]) -> str:
         f"💬 Comment your score: 3/3 🔥 | 2/3 ⚡ | 1/3 📖\n"
         f"✈️ Send this to your SSC study buddy and challenge them!\n"
         f"🔖 Save for 1-minute revision • Follow {handle} for daily PYQ mocks.\n\n"
-        f"#SSCCGL2026 #SSCMiniMock #SSCStaticGK #SSCPYQ"
+        f"#SSCCGL2027 #SSCMiniMock #SSCStaticGK #SSCPYQ"
     )
 
 
@@ -381,27 +389,83 @@ def build_youtube_short_tags(quiz: dict) -> list[str]:
     return tags
 
 
+def _clean_dashes(text: str) -> str:
+    return " ".join(text.replace("\u2014", "-").replace("\u2013", "-").split())
+
+
 def build_viral_reel_caption(quiz: dict) -> str:
     handle = quiz.get("brand_handle", "@ssc1.daily")
-    topic = quiz.get("highlight_phrase", "SSC CGL PYQ")
-    ans = quiz["correct_answer"]
-    src = quiz.get("verified_source", "Official SSC PYQ & NCERT")
+    subject = _extract_subject(quiz.get("exam_tag", ""))
+    topic = _clean_dashes(quiz.get("highlight_phrase") or subject or "SSC CGL PYQ")
+    hook = _clean_dashes(
+        quiz.get("curiosity_tag")
+        or quiz.get("hook_banner")
+        or f"Most aspirants miss this {subject} trap"
+    )
+    ans = _clean_dashes(quiz["correct_answer"])
+    src = _clean_dashes(quiz.get("verified_source", "Official SSC PYQ & NCERT"))
     explanation = quiz.get("explanation")
     if not explanation and quiz.get("revision_notes"):
         first = quiz["revision_notes"][0]
         explanation = f"{first.get('label', '')}: {first.get('detail', '')}".strip(": ")
-    explanation = explanation or "Verified from Official SSC Answer Key & NCERT."
+    explanation = _clean_dashes(explanation or "Verified from Official SSC Answer Key & NCERT.")
+
+    opening_hooks = [
+        f"{hook} - Which option are you locking in? ({subject})",
+        f"Quick {subject} check on '{topic}': (a), (b), (c), or (d)?",
+        f"SSC CGL {subject} PYQ - {hook}. Drop your pick first!",
+        f"Pause before scrolling: can you solve this '{topic}' question?",
+        f"{subject} trap alert ({topic}) - guess before checking below.",
+        f"Tier-1 test: {hook} ({topic}). Type your option!",
+        f"Don't peek yet - how would you answer this {subject} PYQ on '{topic}'?",
+        f"Real exam check [{subject}]: '{topic}'. Pick (a), (b), (c), or (d).",
+    ]
+
+    share_ctas = [
+        f"Save for quick revision - follow {handle} for daily SSC PYQs.",
+        "Share this with your study partner and compare answers.",
+        f"Bookmark this {subject} question for last-minute Tier-1 prep.",
+        "Send this to a friend preparing for SSC CGL 2027.",
+        f"Follow {handle} for one clean PYQ trap every evening.",
+    ]
+
+    subject_tag_map = {
+        "biology": "#SSCBiology",
+        "chemistry": "#SSCChemistry",
+        "physics": "#SSCPhysics",
+        "science": "#SSCScience",
+        "polity": "#SSCPolity",
+        "history": "#SSCHistory",
+        "geography": "#SSCGeography",
+        "economy": "#SSCEconomy",
+        "computer": "#SSCComputer",
+        "english idiom": "#SSCEnglish",
+        "grammar trap": "#SSCEnglish",
+        "one word": "#SSCEnglish",
+        "static gk": "#SSCStaticGK",
+    }
+    subj_clean = "".join(ch for ch in subject.lower() if ch.isalnum()) or "staticgk"
+    subj_tag = subject_tag_map.get(subject.lower(), f"#SSC{subj_clean.capitalize()}")
+    hashtag_sets = [
+        f"#SSCCGL2027 {subj_tag} #SSCPYQ #SSCPrep",
+        f"#SSCCGL2027 #SSCCHSL {subj_tag} #GovtExams",
+        f"#SSCCGL2027 #SSCCPO #SSCPYQ {subj_tag}",
+        f"#SSCCGL2027 #SSCStaticGK {subj_tag} #Tier1Prep",
+        f"#SSCCGL2027 #SSCMTS {subj_tag} #DailyPYQ",
+    ]
+
+    opening = random.choice(opening_hooks)
+    cta = random.choice(share_ctas)
+    hashtags = random.choice(hashtag_sets)
 
     return (
-        f"Comment (a), (b), (c), or (d) BEFORE checking the answer! 👇🔥\n"
-        f"Most SSC CGL aspirants fall for this '{topic}' trap - let's see who gets it right!\n\n"
-        f"✈️ Send this to your SSC study partner to test them!\n"
-        f"🔖 Save for quick revision • Follow {handle} for daily PYQ traps.\n"
-        f".\n.\n.\n.\n"
-        f"✅ Correct Answer: {ans}\n"
-        f"📖 Explanation: {explanation}\n"
-        f"✓ Source: {src}\n\n"
-        f"#SSCCGL2026 #SSCPYQ #SSCStaticGK #GovtJobsIndia"
+        f"{opening}\n\n"
+        f"{cta}\n"
+        f".\n.\n.\n"
+        f"Answer: {ans}\n"
+        f"Explanation: {explanation}\n"
+        f"Source: {src}\n\n"
+        f"{hashtags}"
     )
 
 
@@ -497,21 +561,30 @@ def render_viral_open_loop_reel(
     if exam_main.upper() == "SSC CGL PYQ":
         exam_main = "SSC CGL • PYQ"
 
+    duration_sec = random.choice(REEL_DURATIONS)
+    theme_key = random.choice(REEL_THEMES)
+    cta_text = random.choice(REEL_CTA_TEXTS)
+    print(f"Reel config -> theme={theme_key}, duration={duration_sec}s, cta='{cta_text}'")
+
     reel_html = template.render(
         slide_type="viral_reel",
+        theme_key=theme_key,
         badge_text=quiz["exam_tag"],
         exam_main=exam_main,
         subject_name=subject_name,
         difficulty_level=get_quiz_difficulty(quiz),
-        hook_text=quiz.get("curiosity_tag", "90% Aspirants Get This Wrong!"),
+        hook_text=_clean_dashes(
+            quiz.get("curiosity_tag") or quiz.get("hook_banner") or "High-Frequency SSC PYQ"
+        ),
         question_html=format_question_html(
-            quiz["question"], quiz.get("highlight_phrase"), "highlight-yellow"
+            quiz["question"], quiz.get("highlight_phrase"), "highlight-accent"
         ),
         question_hi=quiz.get("question_hi", ""),
         options=paper_options,
+        cta_text=cta_text,
         brand_handle=handle,
     )
-    # Render native full 9:16 (1080x1920) Exam-Paper Reel frame
+    # Render native full 9:16 (1080x1920) Minimalist Reel frame
     render_html_to_image(
         driver, reel_html, preview_path, width=1080, height=1920, quality=96
     )
@@ -522,10 +595,13 @@ def render_viral_open_loop_reel(
         if mp3s:
             audio_input = random.choice(mp3s)
             print(f"Using royalty-free BGM track: {audio_input.name}")
-            audio_filter = "volume=0.35,afade=t=in:st=0:d=0.5,afade=t=out:st=6.2:d=0.8"
+            fade_out_start = round(duration_sec - 0.8, 2)
+            audio_filter = (
+                f"volume=0.35,afade=t=in:st=0:d=0.5,afade=t=out:st={fade_out_start}:d=0.8"
+            )
         else:
             audio_input = Path(tmpdir) / "ambient_pad.wav"
-            generate_ambient_pad_wav(audio_input, duration_sec=7.0, sr=48000)
+            generate_ambient_pad_wav(audio_input, duration_sec=float(duration_sec), sr=48000)
             audio_filter = "anull"
 
         cmd = [
@@ -535,7 +611,7 @@ def render_viral_open_loop_reel(
             "-framerate", "30",
             "-i", str(preview_path),
             "-i", str(audio_input),
-            "-t", "7",
+            "-t", str(duration_sec),
             "-vf", "format=yuv420p,fps=30",
             "-af", audio_filter,
             "-c:v", "libx264",
@@ -566,6 +642,9 @@ def render_viral_open_loop_reel(
         "question_ids": [qid],
         "video_rel": f"published/{video_path.name}",
         "preview_rel": f"published/{preview_path.name}",
+        "duration_sec": duration_sec,
+        "theme": theme_key,
+        "cta_text": cta_text,
         "caption": build_viral_reel_caption(quiz),
         "yt_title": build_youtube_short_title(quiz),
         "yt_description": build_youtube_short_description(quiz),

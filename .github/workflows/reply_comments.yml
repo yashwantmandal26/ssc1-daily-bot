@@ -2,8 +2,9 @@ name: Auto-Reply to SSC CGL Reel Comments
 
 on:
   schedule:
-    # Runs every 2 hours (12x daily, Rs 0/month on public repo)
-    - cron: '17 */2 * * *'
+    # Runs 2x daily with anti-bot jitter (Rs 0/month on public repo)
+    - cron: '15 5 * * *'
+    - cron: '15 16 * * *'
   workflow_dispatch:
 
 jobs:
@@ -23,6 +24,13 @@ jobs:
 
       - name: Install requests
         run: pip install -q requests
+
+      - name: Random anti-bot reply jitter (schedule only)
+        if: github.event_name == 'schedule'
+        run: |
+          SLEEP_SEC=$(shuf -i 300-1500 -n 1)
+          echo "Sleeping ${SLEEP_SEC}s before checking comments..."
+          sleep "$SLEEP_SEC"
 
       - name: Reply to new Reel comments via Official Meta API
         env:

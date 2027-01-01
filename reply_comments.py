@@ -262,25 +262,17 @@ def post_reply(comment_id: str, message: str, token: str) -> dict:
 
 
 def collect_recent_posts() -> list[tuple[str, dict, bool]]:
-    """Returns list of (media_id, quiz_dict, is_carousel) newest-first, deduplicated by media_id."""
+    """Returns list of (media_id, quiz_dict, is_carousel) newest-first for the last 8 posted Reels only."""
     seen: set[str] = set()
     items: list[tuple[str, dict, bool]] = []
 
     if REEL_PYQS_PATH.exists():
         reels = json.loads(REEL_PYQS_PATH.read_text(encoding="utf-8"))
-        for q in reversed([x for x in reels if x.get("posted") and x.get("ig_media_id")][-20:]):
+        for q in reversed([x for x in reels if x.get("posted") and x.get("ig_media_id")][-8:]):
             mid = str(q["ig_media_id"])
             if mid not in seen:
                 seen.add(mid)
                 items.append((mid, q, False))
-
-    if CAROUSEL_PYQS_PATH.exists():
-        carousels = json.loads(CAROUSEL_PYQS_PATH.read_text(encoding="utf-8"))
-        for q in reversed([x for x in carousels if x.get("posted") and x.get("ig_media_id")][-15:]):
-            mid = str(q["ig_media_id"])
-            if mid not in seen:
-                seen.add(mid)
-                items.append((mid, q, True))
 
     return items
 
